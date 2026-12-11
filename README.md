@@ -10,7 +10,7 @@ Course project for TMN3233 Artificial Intelligence (Games and Adversarial Search
 |---|---|---|---|
 | 1 | Muhammad Haziq bin Lukman | 102743 | Game rules, state, random agent, command-line game |
 | 2 | MOHAMMAD AEMAN BIN MUZALDI | 105045 | Minimax |
-| 3 | Jayden Aaric Anak Pita | 104498 | Alpha-beta and traces |
+| 3 | JAYDEN AARIC ANAK PITA | 104498 | Alpha-beta and traces |
 | 4 | DARRYL ANAK STABAN LANJANG | 103794 | Heuristic and improvement |
 | 5 | DANISH ADREEAN BIN AZREE | 103778 | Experiments and results |
 
