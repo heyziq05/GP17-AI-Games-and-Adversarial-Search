@@ -1,0 +1,23 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Big files that do not belong in the repo (build the ZIP / video separately)
+*.zip
+*.mp4
+*.mov
