@@ -1,0 +1,124 @@
+import time
+
+from src.game import (
+    legal_moves,
+    apply_move,
+    is_terminal,
+    utility
+)
+
+
+class MinimaxAgent:
+
+    def __init__(self, depth=None, heuristic=None):
+        self.depth = depth
+        self.heuristic = heuristic
+        self.nodes = 0
+
+    def _minimax(self, state, ai_player, depth):
+        # Count every visited state
+        self.nodes += 1
+
+        # Check whether the game has finished
+        if is_terminal(state):
+            return utility(state, ai_player)
+
+        # Evaluate nonterminal states at the depth limit
+        if depth == 0:
+            return self.heuristic(state, ai_player)
+
+        moves = legal_moves(state)
+
+        next_depth = None if depth is None else depth - 1
+
+        # MAX: AI's turn
+        if state.to_move == ai_player:
+            best_score = float("-inf")
+
+            for cell in moves:
+                child = apply_move(state, cell)
+
+                score = self._minimax(
+                    child, ai_player, next_depth
+                )
+
+                best_score = max(best_score, score)
+
+            return best_score
+
+        # MIN: Opponent's turn
+        else:
+            best_score = float("inf")
+
+            for cell in moves:
+                child = apply_move(state, cell)
+
+                score = self._minimax(
+                    child, ai_player, next_depth
+                )
+
+                best_score = min(best_score, score)
+
+            return best_score
+
+    def __call__(self, state):
+        start = time.perf_counter()
+
+        # Count the root state
+        self.nodes = 1
+
+        ai_player = state.to_move
+
+        # Do not search finished games
+        if is_terminal(state):
+            return None, {
+                "score": utility(state, ai_player),
+                "nodes": self.nodes,
+                "cutoffs": 0,
+                "time_ms": (
+                    time.perf_counter() - start
+                ) * 1000
+            }
+
+        # 3x3 uses full search
+        if state.size == 3:
+            depth = None
+
+        # 4x4 uses depth-limited search
+        else:
+            depth = self.depth if self.depth is not None else 3
+
+            if self.heuristic is None:
+                raise ValueError(
+                    "4x4 search requires a heuristic function."
+                )
+
+        best_cell = None
+        best_score = float("-inf")
+
+        next_depth = None if depth is None else depth - 1
+
+        # Legal moves are already sorted in ascending order
+        for cell in legal_moves(state):
+            child = apply_move(state, cell)
+
+            score = self._minimax(
+                child, ai_player, next_depth
+            )
+
+            # Strict comparison preserves the lowest-cell
+            # tie-breaking rule
+            if score > best_score:
+                best_score = score
+                best_cell = cell
+
+        elapsed_ms = (time.perf_counter() - start) * 1000
+
+        info = {
+            "score": best_score,
+            "nodes": self.nodes,
+            "cutoffs": 0,
+            "time_ms": elapsed_ms
+        }
+
+        return best_cell, info
