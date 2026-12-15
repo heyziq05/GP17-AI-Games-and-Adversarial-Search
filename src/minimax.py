@@ -9,15 +9,24 @@ from src.game import (
 )
 
 
+# ============================================================
+# Author: Mohammad Aeman Bin Muzaldi | Member 2
+# Student ID: 105045
+# ============================================================
+
+
 class MinimaxAgent:
 
+    # Author: Member 2 | Reviewed by: Member 1
     def __init__(self, depth=None, heuristic=None):
         self.depth = depth
         self.heuristic = heuristic if heuristic is not None else evaluate
         self.nodes = 0
 
+    # Author: Member 2 | Reviewed by: Member 1
     def _minimax(self, state, ai_player, depth):
-        # Count every visited state
+
+        # Count every state entered, including the root.
         self.nodes += 1
 
         # Check whether the game has finished
@@ -62,7 +71,13 @@ class MinimaxAgent:
 
             return best_score
 
+    # Author: Member 2 | Reviewed by: Member 1
     def __call__(self, state):
+
+        # Validate depth to prevent invalid searches
+        if self.depth is not None and self.depth < 1:
+            raise ValueError("depth must be >= 1")
+
         start = time.perf_counter()
 
         # Count the root state
@@ -88,11 +103,6 @@ class MinimaxAgent:
         # 4x4 uses depth-limited search
         else:
             depth = self.depth if self.depth is not None else 3
-
-            if self.heuristic is None:
-                raise ValueError(
-                    "4x4 search requires a heuristic function."
-                )
 
         best_cell = None
         best_score = float("-inf")
