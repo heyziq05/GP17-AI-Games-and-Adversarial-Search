@@ -80,13 +80,28 @@ class TestMinimax(unittest.TestCase):
     # Author: Member 2 | Reviewed by: Member 1
     def test_invalid_depth(self):
         state = new_game(4)
-
         agent = MinimaxAgent(depth=0)
 
         with self.assertRaisesRegex(
             ValueError, "depth must be >= 1"
         ):
             agent(state)
+
+    # Author: Member 2 | Reviewed by: Member 1
+    def test_4x4_real_heuristic_position_4(self):
+        state = reduce(
+            apply_move,
+            [0, 2, 1, 4, 8, 5, 12, 9, 14, 15],
+            new_game(4)
+        )
+
+        # Uses the actual default heuristic from heuristic.py
+        agent = MinimaxAgent(depth=3)
+
+        cell, info = agent(state)
+
+        self.assertEqual(cell, 13)
+        self.assertEqual(info["score"], 100)
 
     # Author: Member 2 | Reviewed by: Member 1
     def test_no_side_effects(self):
