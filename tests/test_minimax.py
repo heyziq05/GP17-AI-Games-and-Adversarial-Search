@@ -6,8 +6,15 @@ from src.main import play_game
 from src.minimax import MinimaxAgent
 
 
+# ============================================================
+# Author: Mohammad Aeman Bin Muzaldi | Member 2
+# Student ID: 105045
+# ============================================================
+
+
 class TestMinimax(unittest.TestCase):
 
+    # Author: Member 2 | Reviewed by: Member 1
     def test_forced_win(self):
         state = reduce(
             apply_move, [0, 3, 1, 4], new_game(3)
@@ -18,6 +25,7 @@ class TestMinimax(unittest.TestCase):
         self.assertEqual(cell, 2)
         self.assertEqual(info["score"], 100)
 
+    # Author: Member 2 | Reviewed by: Member 1
     def test_forced_block(self):
         state = reduce(
             apply_move, [0, 4, 1], new_game(3)
@@ -26,7 +34,9 @@ class TestMinimax(unittest.TestCase):
         cell, info = MinimaxAgent()(state)
 
         self.assertEqual(cell, 2)
+        self.assertEqual(info["score"], 0)
 
+    # Author: Member 2 | Reviewed by: Member 1
     def test_finished_game(self):
         state = reduce(
             apply_move, [0, 3, 1, 4, 2], new_game(3)
@@ -37,6 +47,7 @@ class TestMinimax(unittest.TestCase):
         self.assertIsNone(cell)
         self.assertEqual(info["nodes"], 1)
 
+    # Author: Member 2 | Reviewed by: Member 1
     def test_perfect_vs_perfect_draw(self):
         players = {
             X: MinimaxAgent(),
@@ -48,6 +59,7 @@ class TestMinimax(unittest.TestCase):
         self.assertEqual(final_state.status, DRAW)
         self.assertIsNone(final_state.winner)
 
+    # Author: Member 2 | Reviewed by: Member 1
     def test_depth_limit(self):
         state = new_game(4)
         heuristic = lambda state, player: 7
@@ -65,6 +77,18 @@ class TestMinimax(unittest.TestCase):
         self.assertEqual(info1["score"], 7)
         self.assertEqual(info2["score"], 7)
 
+    # Author: Member 2 | Reviewed by: Member 1
+    def test_invalid_depth(self):
+        state = new_game(4)
+
+        agent = MinimaxAgent(depth=0)
+
+        with self.assertRaisesRegex(
+            ValueError, "depth must be >= 1"
+        ):
+            agent(state)
+
+    # Author: Member 2 | Reviewed by: Member 1
     def test_no_side_effects(self):
         state = new_game(4)
 
