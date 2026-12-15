@@ -1,4 +1,5 @@
 import time
+from src.heuristic import evaluate
 
 from src.game import (
     legal_moves,
@@ -12,7 +13,7 @@ class MinimaxAgent:
 
     def __init__(self, depth=None, heuristic=None):
         self.depth = depth
-        self.heuristic = heuristic
+        self.heuristic = heuristic if heuristic is not None else evaluate
         self.nodes = 0
 
     def _minimax(self, state, ai_player, depth):
