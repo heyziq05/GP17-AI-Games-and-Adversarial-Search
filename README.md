@@ -11,7 +11,7 @@ Course project for TMN3233 Artificial Intelligence (Games and Adversarial Search
 | 1 | MUHAMMAD HAZIQ BIN LUKMAN | 102743 | Game rules, state, random agent, command-line game |
 | 2 | MOHAMMAD AEMAN BIN MUZALDI | 105045 | Minimax |
 | 3 | JAYDEN AARIC ANAK PITA | 104498 | Alpha-beta and traces |
-| 4 | DARRYL ANAK STABAN LANJANG | 103794 | Heuristic and improvement |
+| 4 | DARRYL ANAK STABAN LANJANG | 103794 | Heuristic and improvement (Move ordering) |
 | 5 | DANISH ADREEAN BIN AZREE | 103778 | Experiments and results |
 
 ## Requirements
@@ -55,9 +55,9 @@ alpha-beta cutoffs and search time in ms.
 | `src/game.py` | State, rules, win/draw checks, utility | Member 1 |
 | `src/random_agent.py` | Random baseline (default seed 17) | Member 1 |
 | `src/main.py` | Command-line game | Member 1 |
-| `src/minimax.py` | Minimax agent | Member 2 (TODO) |
+| `src/minimax.py` | Minimax agent | Member 2 |
 | `src/alphabeta.py` | Alpha-beta agent | Member 3 (TODO) |
-| `src/heuristic.py` | 4x4 heuristic and improvement | Member 4 (TODO) |
+| `src/heuristic.py` | 4x4 heuristic and move ordering | Member 4 |
 | `tests/` | Test scripts | all |
 | `positions/` | Five fixed 4x4 test positions | Member 5 (TODO) |
 | `results/` | CSV results of experiments | Member 5 (TODO) |
