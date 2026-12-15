@@ -9,6 +9,7 @@ from src.minimax import MinimaxAgent
 # ============================================================
 # Author: Mohammad Aeman Bin Muzaldi | Member 2
 # Student ID: 105045
+# Reviewed by: Muhammad Haziq bin Lukman | Member 1
 # ============================================================
 
 
