@@ -2,8 +2,8 @@
 test_heuristic.py - checks for the heuristic and improvement.
 
 Group 17 - TMN3233 Artificial Intelligence
-Writer:    Member 4 - Darryl anak Staban Lanjang (103794)
-Reviewer: Member 3 - Jayden Aaric anak Pita (104498) 
+Writer:   Member 4 - Darryl anak Staban Lanjang (103794)
+Reviewer: Member 3 - Jayden Aaric anak Pita (104498)
 
 Run from the project folder:
     python -m unittest tests.test_heuristic -v
@@ -44,12 +44,12 @@ class TestEvaluate(unittest.TestCase):
         state = make_board([0, 1], [5], to_move=O)
         self.assertEqual(evaluate(state, X), 8)
 
-    ## Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_swapping_sides_flips_sign(self):
         state = make_board([0, 1], [5], to_move=O)
         self.assertEqual(evaluate(state, O), -evaluate(state, X))
 
-   # Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_dead_line_scores_nothing(self):
         # Line (0,1,2) holds X and O -> dead. Only the other lines count.
         with_o = make_board([0, 1], [2], to_move=X)
@@ -57,7 +57,7 @@ class TestEvaluate(unittest.TestCase):
         # O lines left: (2,6,10)=1, (2,5,8)=1; (1,2,3) is dead too  -> 2
         self.assertEqual(evaluate(with_o, X), 4 - 2)
 
-   # Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_always_inside_limits(self):
         # Many random unfinished boards: score must stay in [-99, +99].
         rng = random.Random(17)
@@ -72,7 +72,7 @@ class TestEvaluate(unittest.TestCase):
                     score = evaluate(state, player)
                     self.assertLessEqual(abs(score), LIMIT)
 
-   # Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_does_not_change_state(self):
         state = make_board([0, 1], [5], to_move=O)
         before = list(state.board)
@@ -82,7 +82,7 @@ class TestEvaluate(unittest.TestCase):
 
 class TestOrderMoves(unittest.TestCase):
 
-  # Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_same_cells_as_legal_moves(self):
         state = make_board([0, 1], [5, 10], to_move=X)
         self.assertEqual(sorted(order_moves(state)), legal_moves(state))
@@ -93,7 +93,7 @@ class TestOrderMoves(unittest.TestCase):
         state = make_board([0, 1], [5, 10], to_move=X)
         self.assertEqual(order_moves(state)[0], 2)
 
-  # Writer: Member 4 | Reviewed by: Member 3
+    # Writer: Member 4 | Reviewed by: Member 3
     def test_block_before_others(self):
         # O threatens 5-10-15; X has no win -> blocking 15 comes first
         state = make_board([0, 3], [5, 10], to_move=X)
@@ -117,6 +117,23 @@ class TestOrderMoves(unittest.TestCase):
     def test_same_order_every_time(self):
         state = make_board([0, 1], [5, 10], to_move=X)
         self.assertEqual(order_moves(state), order_moves(state))
+
+    # Writer: Member 4 | Reviewed by: Member 3
+    def test_several_wins_all_before_block(self):
+        # X can win at 2, 9 and 10; O threatens 12.
+        # All three wins come first, then the block at 12.
+        state = make_board([0, 1, 5, 13], [4, 7, 8, 14], to_move=X)
+        order = order_moves(state)
+        self.assertEqual(set(order[:3]), {2, 9, 10})
+        self.assertEqual(order[3], 12)
+
+    # Writer: Member 4 | Reviewed by: Member 3
+    def test_several_blocks_all_first(self):
+        # X has no win; O threatens 2, 4, 7 and 14.
+        # All four blocks come before any other cell.
+        state = make_board([0, 3, 15], [5, 6, 10], to_move=X)
+        order = order_moves(state)
+        self.assertEqual(set(order[:4]), {2, 4, 7, 14})
 
 
 if __name__ == "__main__":
