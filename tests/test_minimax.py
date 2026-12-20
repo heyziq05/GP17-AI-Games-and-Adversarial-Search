@@ -24,7 +24,8 @@ class TestMinimax(unittest.TestCase):
         cell, info = MinimaxAgent()(state)
 
         self.assertEqual(cell, 2)
-        self.assertEqual(info["score"], 100)
+        # Win = 100 + empty cells left: X wins at 2 with 4 cells empty
+        self.assertEqual(info["score"], 104)
 
     # Author: Member 2 | Reviewed by: Member 1
     def test_forced_block(self):
@@ -102,7 +103,8 @@ class TestMinimax(unittest.TestCase):
         cell, info = agent(state)
 
         self.assertEqual(cell, 13)
-        self.assertEqual(info["score"], 100)
+        # Win = 100 + empty cells left: X wins at 13 with 5 cells empty
+        self.assertEqual(info["score"], 105)
 
     # Author: Member 2 | Reviewed by: Member 1
     def test_no_side_effects(self):
