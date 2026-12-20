@@ -17,7 +17,7 @@ SHARED INTERFACE (Members 2-5 code against these names - do not rename):
     apply_move(state, cell)         -> NEW GameState (original never changed)
     check_winner(board, size)       -> X, O or None
     is_terminal(state)              -> bool
-    utility(state, ai_player)       -> +100 / -100 / 0
+    utility(state, ai_player)       -> +(100+empty) / -(100+empty) / 0
     render_board(state)             -> str
 
 Cell numbering: 0-based, row by row.
@@ -37,7 +37,7 @@ WON = "won"
 DRAW = "draw"
 
 WIN_LENGTH = 3          # three in a row wins on BOTH board sizes
-WIN_SCORE = 100         # utility for an AI win (loss = -100, draw = 0)
+WIN_SCORE = 100         # base utility for an AI win; utility() adds empty cells left
 
 SUPPORTED_SIZES = (3, 4)
 
@@ -188,7 +188,12 @@ def is_terminal(state):
 # Author: Member 1 | Reviewed by: Member 5
 def utility(state, ai_player):
     """Score a FINISHED game from ai_player's point of view:
-    +100 if ai_player won, -100 if the opponent won, 0 for a draw.
+        win  = +(100 + empty cells left)
+        loss = -(100 + empty cells left)
+        draw = 0
+    The empty-cell bonus makes a faster win score higher (and a faster loss
+    score lower), so the search takes the quickest win and delays a loss.
+    Every win is still >= 100, above any heuristic score (max 99).
     Raises ValueError if the game is not finished (heuristic scores for
     unfinished positions are Member 4's job).
     """
@@ -196,7 +201,8 @@ def utility(state, ai_player):
         raise ValueError("utility() is only defined for finished games")
     if state.winner is None:
         return 0
-    return WIN_SCORE if state.winner == ai_player else -WIN_SCORE
+    bonus = state.board.count(EMPTY)   # faster win = more empty cells left
+    return (WIN_SCORE + bonus) if state.winner == ai_player else -(WIN_SCORE + bonus)
 
 
 # Author: Member 1 | Reviewed by: Member 5
