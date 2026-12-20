@@ -181,8 +181,17 @@ class TestNoSideEffects(unittest.TestCase):
 class TestUtility(unittest.TestCase):
     def test_scores(self):
         won = apply_move(state_from(["XX.", "OO.", "..."], X), 2)
-        self.assertEqual(utility(won, X), 100)
-        self.assertEqual(utility(won, O), -100)
+        # win = 100 + empty cells left (4 here); loss is the negative
+        self.assertGreaterEqual(utility(won, X), 100)
+        self.assertLessEqual(utility(won, O), -100)
+        self.assertEqual(utility(won, X), 104)
+        self.assertEqual(utility(won, O), -104)
+
+    def test_faster_win_scores_higher(self):
+        fast = apply_move(state_from(["XX.", "OO.", "..."], X), 2)    # 4 empty left
+        slow = apply_move(state_from(["XX.", "OOX", "O.."], X), 2)   # 2 empty left
+        self.assertGreater(utility(fast, X), utility(slow, X))
+        self.assertLess(utility(fast, O), utility(slow, O))
 
     def test_not_finished_raises(self):
         with self.assertRaises(ValueError):
