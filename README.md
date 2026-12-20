@@ -56,11 +56,11 @@ alpha-beta cutoffs and search time in ms.
 | `src/random_agent.py` | Random baseline (default seed 17) | Member 1 |
 | `src/main.py` | Command-line game | Member 1 |
 | `src/minimax.py` | Minimax agent | Member 2 |
-| `src/alphabeta.py` | Alpha-beta agent | Member 3 (TODO) |
+| `src/alphabeta.py` | Alpha-beta agent | Member 3  |
 | `src/heuristic.py` | 4x4 heuristic and move ordering | Member 4 |
 | `tests/` | Test scripts | all |
-| `positions/` | Five fixed 4x4 test positions | Member 5 (TODO) |
-| `results/` | CSV results of experiments | Member 5 (TODO) |
+| `positions/` | Five fixed 4x4 test positions | Member 5  |
+| `results/` | CSV results of experiments | Member 5  |
 
 If `src/minimax.py` or `src/alphabeta.py` is missing, the game falls back to the
 random agent and says so.
