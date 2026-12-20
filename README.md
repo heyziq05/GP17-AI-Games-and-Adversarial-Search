@@ -66,7 +66,9 @@ If `src/minimax.py` or `src/alphabeta.py` is missing, the game falls back to the
 random agent and says so.
 
 ## Defaults
-- Scores: AI win +100, AI loss -100, draw 0
+- Scores: AI win = 100 + empty cells left, AI loss = -(100 + empty cells left), draw = 0
+  (a faster win scores higher, so the AI takes the quickest win and delays a loss;
+  every win is at least 100, above any 4x4 heuristic score, which stays within -99..+99)
 - Random seed: 17
 - Tie-breaking: lowest cell number first (TODO: confirm with Members 2 and 3)
 - Node counting rule: TODO (agreed by Members 2, 3 and 5)
