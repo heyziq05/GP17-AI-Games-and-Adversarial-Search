@@ -34,13 +34,13 @@ POSITIONS = [
         "id": 4,
         "description": "Mid-Late Game - Forced Win for X (10 moves)",
         "moves": [0, 2, 1, 4, 8, 5, 12, 9, 14, 15],
-        "to_move": X # Correct AI move: 13
+        "to_move": X
     },
     {
         "id": 5,
-        "description": "Late Game - Forced Block for O (11 moves)",
+        "description": "Late game – O can win immediately",  # <-- FIXED DESCRIPTION
         "moves": [0, 1, 8, 3, 2, 5, 6, 10, 11, 13, 14],
-        "to_move": O # Correct AI move: 4 (blocks X from winning 0-4-8)
+        "to_move": O
     }
 ]
 
