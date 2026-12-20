@@ -5,7 +5,7 @@ test_alphabeta.py - tests for the Alpha-Beta agent.
 Group 17 - TMN3233 Artificial Intelligence
 Author: Jayden Aaric Anak Pita | Member 3
 Student ID: 104498
-Reviewer: Member 1 (review pending)
+Reviewer: Member 1 - Muhammad Haziq Bin Lukman (102743)
 """
 
 import unittest
@@ -40,7 +40,7 @@ class TestAlphaBetaAgent(unittest.TestCase):
         move, info = AlphaBetaAgent()(state)
 
         self.assertEqual(move, 2)
-       self.assertGreaterEqual(info["score"], 100)
+        self.assertGreaterEqual(info["score"], 100)
 
     # Author: Member 3 | Reviewed by: Member 1
     def test_finished_game_returns_none_and_info(self):
@@ -54,7 +54,7 @@ class TestAlphaBetaAgent(unittest.TestCase):
         move, info = AlphaBetaAgent()(state)
 
         self.assertIsNone(move)
-       self.assertGreaterEqual(info["score"], 100)
+        self.assertGreaterEqual(info["score"], 100)
         self.assertEqual(info["nodes"], 1)
         self.assertEqual(info["cutoffs"], 0)
 
@@ -100,7 +100,7 @@ class TestAlphaBetaAgent(unittest.TestCase):
         move, info = agent(state)
 
         self.assertEqual(move, 13)
-    self.assertGreaterEqual(info["score"], 100)
+        self.assertGreaterEqual(info["score"], 100)
 
     # Author: Member 3 | Reviewed by: Member 1
     def test_cutoff_count_matches_log(self):
