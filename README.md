@@ -3,7 +3,6 @@
 Two-player Tic-Tac-Toe (3x3 and 4x4, three in a row wins) with AI opponents.
 Course project for TMN3233 Artificial Intelligence (Games and Adversarial Search).
 
-*Work in progress: sections marked TODO are filled in as members finish their parts.*
 
 ## Team (Group 17)
 | Member | Name | Student ID | Part |
