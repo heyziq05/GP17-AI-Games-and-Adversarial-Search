@@ -83,4 +83,4 @@ vs random games on 4x4 (seeds 17-26 and 117-126, half with the AI starting) and 
 results/search_results.csv and results/game_results.csv.
 
 ## Video
-TODO: link here if the video is too large for eLEAP.
+https://youtu.be/nAAn4nkn6eM
