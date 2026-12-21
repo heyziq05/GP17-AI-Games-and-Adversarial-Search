@@ -82,5 +82,5 @@ with each search repeated 5 times and the median time recorded. It also plays 20
 vs random games on 4x4 (seeds 17-26 and 117-126, half with the AI starting) and writes
 results/search_results.csv and results/game_results.csv.
 
-## Video
+## Presentation Video
 https://youtu.be/nAAn4nkn6eM
