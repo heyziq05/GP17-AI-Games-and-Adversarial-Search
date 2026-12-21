@@ -73,7 +73,14 @@ random agent and says so.
 - Node counting rule: TODO (agreed by Members 2, 3 and 5)
 
 ## Rerun experiments
-TODO (Member 5): command to rerun the experiments and regenerate `results/`.
+From the project folder:
+
+    python -m src.experiments
+
+This runs Test A and Test B on the five positions in positions/positions.py at depth 4,
+with each search repeated 5 times and the median time recorded. It also plays 20 alpha-beta
+vs random games on 4x4 (seeds 17-26 and 117-126, half with the AI starting) and writes
+results/search_results.csv and results/game_results.csv.
 
 ## Video
 TODO: link here if the video is too large for eLEAP.
